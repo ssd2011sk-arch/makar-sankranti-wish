@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Makar Sankranti</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(#87ceeb, #fff6d5);
+      color: #333;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .screen {
+      display: none;
+      padding: 20px;
+      max-width: 320px;
+      animation: fade 0.5s ease;
+    }
+
+    .active {
+      display: block;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .emoji {
+      font-size: 60px;
+      cursor: pointer;
+    }
+
+    button {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 20px;
+      background: #ff9800;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .progress {
+      width: 100%;
+      height: 10px;
+      background: #ddd;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-top: 15px;
+    }
+
+    .bar {
+      width: 0%;
+      height: 100%;
+      background: #4caf50;
+    }
+
+    @keyframes fade {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1 -->
+  <div class="screen active" id="screen1">
+    <h1>Tap the Kite to Begin 🪁</h1>
+    <div class="emoji" onclick="nextScreen()">🪁</div>
+  </div>
+
+  <!-- SCREEN 2 -->
+  <div class="screen" id="screen2">
+    <h1>Swipe Up to Welcome Uttarayan ☀️</h1>
+    <div class="emoji">☀️</div>
+    <p style="font-size:14px;">(Swipe up)</p>
+  </div>
+
+  <!-- SCREEN 3 -->
+  <div class="screen" id="screen3">
+    <h1>Tap the Kite 3 Times 🪁</h1>
+    <div class="emoji" onclick="tapKite()">🪁</div>
+    <p id="tapCount">Taps: 0 / 3</p>
+  </div>
+
+  <!-- SCREEN 4 -->
+  <div class="screen" id="screen4">
+    <h1>Hold to Receive Blessings 🌾</h1>
+    <button 
+      onmousedown="startHold()" 
+      onmouseup="endHold()" 
+      ontouchstart="startHold()" 
+      ontouchend="endHold()">
+      Hold Here
+    </button>
+
+    <div class="progress">
+      <div class="bar" id="bar"></div>
+    </div>
+  </div>
+
+  <!-- SCREEN 5 -->
+  <div class="screen" id="screen5">
+    <h1>🌞 Happy Makar Sankranti 🌾</h1>
+    <p>
+      May this new phase bring<br>
+      good health, positivity, and growth<br>
+      into your life.
+    </p>
+    <p>
+      Wishing happiness and success<br>
+      to you and your family 🪁
+    </p>
+    <p style="font-size:12px; margin-top:20px;">
+      Made with care by Ansh_SK_12
+    </p>
+  </div>
+
+<script>
+  let current = 1;
+  let taps = 0;
+  let holdInterval;
+  let holdProgress = 0;
+
+  function nextScreen() {
+    document.getElementById(`screen${current}`).classList.remove("active");
+    current++;
+    document.getElementById(`screen${current}`).classList.add("active");
+  }
+
+  // Swipe detection
+  let startY = 0;
+  document.addEventListener("touchstart", e => {
+    startY = e.touches[0].clientY;
+  });
+
+  document.addEventListener("touchend", e => {
+    let endY = e.changedTouches[0].clientY;
+    if (current === 2 && startY - endY > 50) {
+      nextScreen();
+    }
+  });
+
+  function tapKite() {
+    taps++;
+    document.getElementById("tapCount").innerText = `Taps: ${taps} / 3`;
+    if (taps >= 3) nextScreen();
+  }
+
+  function startHold() {
+    holdInterval = setInterval(() => {
+      holdProgress += 5;
+      document.getElementById("bar").style.width = holdProgress + "%";
+      if (holdProgress >= 100) {
+        clearInterval(holdInterval);
+        nextScreen();
+      }
+    }, 100);
+  }
+
+  function endHold() {
+    clearInterval(holdInterval);
+  }
+</script>
+
+</body>
+</html>
